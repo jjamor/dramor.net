@@ -706,6 +706,8 @@ body.is-touch .main {
   }
   .main.fullscreen {
     height: auto !important;
+    min-height: calc(100vh - 2.5em);
+    min-height: calc(100svh - 2.5em);
   }
   .main.style1 {
     padding: 4em 15px 4em 15px;
