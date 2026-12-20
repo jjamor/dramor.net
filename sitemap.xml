@@ -4,21 +4,12 @@
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
             http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
 <url>
-  <loc>http://dramor.net/</loc>
-  <lastmod>2022-11-12T09:50:00+00:00</lastmod>
-  <changefreq>monthly</changefreq>
+  <loc>https://www.dramor.net/</loc>
+  <lastmod>2026-12-20</lastmod>
 </url>
 <url>
-  <loc>http://dramor.net/0x7CC1E39B.txt</loc>
-  <lastmod>2015-05-25T19:43:17+00:00</lastmod>
-  <changefreq>monthly</changefreq>
-</url>
-<url>
-  <loc>http://dramor.net/keybase.txt</loc>
-  <lastmod>2015-05-25T19:43:17+00:00</lastmod>
-  <changefreq>monthly</changefreq>
+  <loc>https://www.dramor.net/0x7CC1E39B.txt</loc>
+  <lastmod>2015-05-25</lastmod>
 </url>
 </urlset>
