@@ -11,8 +11,10 @@
 /* Box */
 
 	.box {
-		background: palette(bg);
-		color: palette(fg);
+		background: var(--box-bg);
+		color: var(--fg);
+		border-radius: 12px;
+		box-shadow: 0 1.5em 3em var(--box-shadow);
 		padding: 2em;
 
 		> :last-child {
@@ -28,7 +30,7 @@
 
 			&.style2 {
 				padding: 1.5em 1.25em 1.5em 1.25em;
-				background-color: color.adjust(palette(bg), $alpha: -0.1);
+				background-color: color-mix(in srgb, var(--box-bg) 90%, transparent);
 			}
 		}
 	}

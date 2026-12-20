@@ -1,0 +1,41 @@
+///
+/// DrAmor.NET theme tokens (phase 5).
+/// Light values match the original palette; dark values apply
+/// automatically with the visitor's system preference.
+///
+
+/* Theme */
+
+	:root {
+		color-scheme: light dark;
+		--bg: #ffffff;
+		--bg-alt: #f5f6f7;
+		--fg: #39454b;
+		--border: #e5e6e7;
+		--accent: #4a7c59;
+		--header-bg: rgba(255, 255, 255, 0.92);
+		--box-bg: #ffffff;
+		--box-shadow: rgba(0, 0, 0, 0.18);
+		--footer-bg: #39454b;
+		--footer-fg: rgba(185, 186, 187, 0.95);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #161c20;
+			--bg-alt: #1d2429;
+			--fg: #e8ecee;
+			--border: #39454b;
+			--accent: #8fc7a2;
+			--header-bg: rgba(22, 28, 32, 0.92);
+			--box-bg: rgba(29, 36, 41, 0.96);
+			--box-shadow: rgba(0, 0, 0, 0.45);
+			--footer-bg: #10151a;
+			--footer-fg: rgba(210, 214, 216, 0.95);
+		}
+	}
+
+	::selection {
+		background: var(--accent);
+		color: var(--bg);
+	}
