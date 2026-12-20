@@ -33,7 +33,7 @@ You can stop the server with `Ctrl+C`.
 - `assets/js/` — page behavior and vendored JavaScript libraries
 - `assets/favicons/` — browser and mobile icons
 - `assets/webfonts/` — icon fonts
-- `images/` — section backgrounds and gallery images
+- `images/` — section backgrounds (JPEG originals plus responsive WebP variants)
 - `0x7CC1E39B.txt` — published PGP public key
 - `robots.txt` — crawler directives
 - `sitemap.xml` — search engine sitemap
@@ -60,7 +60,7 @@ If a Sass compiler is unavailable, changes to `assets/css/main.css` can be made 
 
 ### Images
 
-Update section backgrounds by replacing `images/intro.jpg`, `images/one.jpg`, or `images/two.jpg`, or change the matching URL in `assets/sass/main.scss`.
+Update section backgrounds by replacing `images/intro.jpg`, `images/one.jpg`, or `images/two.jpg`, regenerating the matching `.webp` variants (`-768`, `-1024`/`-1280`, and full size), or change the matching URLs in `assets/sass/main.scss`. Browsers without WebP support fall back to the JPEGs via `image-set()`.
 
 Use optimized images and retain meaningful filenames. Preserve image licenses and attribution information.
 
@@ -89,5 +89,5 @@ Because the site is hosted through GitHub Pages, changes pushed to the configure
 
 - Original template: [Big Picture](https://html5up.net/big-picture) by HTML5 UP
 - Icons: Font Awesome
-- JavaScript components: jQuery, Poptrox, Scrollex, Breakpoints, and HTML5 UP utilities
+- JavaScript components: jQuery, Scrolly, Scrollex, and Breakpoints
 - Photos and credits: listed in the Credits section of `index.html`

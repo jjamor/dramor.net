@@ -28,7 +28,14 @@
 		<meta name="twitter:title" content="Juan José Amor - Madrid, Spain. Sysadmin, FLOSS..." />
 		<meta name="twitter:description" content="Sitio personal de Juan José Amor (Juanjo Amor). Todo sobre Juan José Amor (Juanjo Amor). Quién es, a qué se dedica, cómo contactar con él." />
 		<meta name="twitter:image" content="https://www.dramor.net/images/intro.jpg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;900&amp;display=swap" />
+		<link rel="stylesheet" href="assets/css/fontawesome-all.min.css" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="preload" as="image" type="image/webp" href="images/intro-768.webp" media="(max-width: 736px)" />
+		<link rel="preload" as="image" type="image/webp" href="images/intro-1280.webp" media="(min-width: 737px) and (max-width: 1000px)" />
+		<link rel="preload" as="image" type="image/webp" href="images/intro.webp" media="(min-width: 1001px)" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 		<link rel="icon" href="/favicon.ico" sizes="any" />
 		<link rel="apple-touch-icon" sizes="57x57" href="/assets/favicons/apple-icon-57x57.png" />
@@ -157,14 +164,12 @@
 			</footer>
 
 		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.poptrox.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+			<script defer src="assets/js/jquery.min.js"></script>
+			<script defer src="assets/js/jquery.scrolly.min.js"></script>
+			<script defer src="assets/js/jquery.scrollex.min.js"></script>
+			<script defer src="assets/js/browser.min.js"></script>
+			<script defer src="assets/js/breakpoints.min.js"></script>
+			<script defer src="assets/js/main.js"></script>
 			<script>
 		  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
 		  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),

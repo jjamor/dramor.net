@@ -3,8 +3,6 @@
 @import 'libs/mixins';
 @import 'libs/vendor';
 @import 'libs/breakpoints';
-@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,900');
-@import url('fontawesome-all.min.css');
 
 /*
 	Big Picture by HTML5 UP
@@ -33,16 +31,10 @@
 
 	@import 'components/box';
 	@import 'components/button';
-	@import 'components/form';
 	@import 'components/icon';
-	@import 'components/image';
 	@import 'components/list';
-	@import 'components/actions';
 	@import 'components/icons';
 	@import 'components/section';
-	@import 'components/table';
-	@import 'components/poptrox-popup';
-	@import 'components/gallery';
 
 // Layout.
 
@@ -50,61 +42,86 @@
 	@import 'layout/main';
 	@import 'layout/footer';
 
-/* Intro */
+/* Section backgrounds */
+
+// JPEG fallback first, then WebP via image-set() for browsers that support it.
+// Smaller variants are served at the medium and small breakpoints.
 
 	#intro {
 		background: url('images/overlay.png'), url('../../images/intro.jpg');
+		background-image: url('images/overlay.png'), image-set(url('../../images/intro.webp') type('image/webp'), url('../../images/intro.jpg') type('image/jpeg'));
 		background-size: 256px 256px, cover;
 		background-attachment: fixed, fixed;
 		background-position: top left, bottom center;
 		background-repeat: repeat, no-repeat;
 	}
 
-/* One */
-
 	#one {
 		background: url('images/overlay.png'), url('../../images/one.jpg');
+		background-image: url('images/overlay.png'), image-set(url('../../images/one.webp') type('image/webp'), url('../../images/one.jpg') type('image/jpeg'));
 		background-size: 256px 256px, cover;
 		background-attachment: fixed, fixed;
 		background-position: top left, center center;
+		background-repeat: repeat, no-repeat;
 	}
-
-/* Two */
 
 	#two {
 		background: url('images/overlay.png'), url('../../images/two.jpg');
+		background-image: url('images/overlay.png'), image-set(url('../../images/two.webp') type('image/webp'), url('../../images/two.jpg') type('image/jpeg'));
 		background-size: 256px 256px, cover;
 		background-attachment: fixed, fixed;
 		background-position: top left, center center;
+		background-repeat: repeat, no-repeat;
 	}
 
-/* Contact */
+	@include breakpoint('<=medium') {
 
-	#contact {
-		overflow: hidden;
-		padding-bottom: 0;
-
-		.box {
-			@include vendor('transition', 'transform #{_duration(fade-in)} ease');
-			@include vendor('transform', 'translateY(0)');
-			position: relative;
+		#intro {
+			background-image: url('images/overlay.png'), image-set(url('../../images/intro-1280.webp') type('image/webp'), url('../../images/intro.jpg') type('image/jpeg'));
 		}
 
-		&.inactive {
-			.box {
-				@include vendor('transform', 'translateY(100%)');
-			}
+		#one {
+			background-image: url('images/overlay.png'), image-set(url('../../images/one-1024.webp') type('image/webp'), url('../../images/one.jpg') type('image/jpeg'));
 		}
 
-		@include breakpoint('<=small') {
-			.box {
-				padding: 1.5em 1.5em 2em 1.5em;
-			}
+		#two {
+			background-image: url('images/overlay.png'), image-set(url('../../images/two-1280.webp') type('image/webp'), url('../../images/two.jpg') type('image/jpeg'));
 		}
 
-		@include breakpoint('<=xsmall') {
-			.box {
-				padding: 1em 1em 2em 1em;
-			}
+	}
+
+	@include breakpoint('<=small') {
+
+		#intro {
+			background-image: url('images/overlay.png'), image-set(url('../../images/intro-768.webp') type('image/webp'), url('../../images/intro.jpg') type('image/jpeg'));
 		}
+
+		#one {
+			background-image: url('images/overlay.png'), image-set(url('../../images/one-768.webp') type('image/webp'), url('../../images/one.jpg') type('image/jpeg'));
+		}
+
+		#two {
+			background-image: url('images/overlay.png'), image-set(url('../../images/two-768.webp') type('image/webp'), url('../../images/two.jpg') type('image/jpeg'));
+		}
+
+	}
+
+// Fixed backgrounds repaint badly on touch devices; let them scroll there.
+
+	body.is-touch {
+
+		#intro, #one, #two {
+			background-attachment: scroll, scroll;
+		}
+
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+
+		*, *:before, *:after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
+
 	}

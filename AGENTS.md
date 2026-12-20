@@ -10,9 +10,9 @@ This is a static, single-page personal website for Juan José Amor (DrAmor.NET),
 - `assets/sass/main.scss`: Sass entry point. It imports variables, vendor helpers, base styles, components, layouts, and section-specific backgrounds.
 - `assets/css/main.css`: compiled CSS loaded by `index.html`.
 - `assets/css/noscript.css`: noscript-specific overrides.
-- `assets/js/main.js`: page initialization, breakpoint handling, scroll transitions, and Poptrox gallery setup.
+- `assets/js/main.js`: page initialization, breakpoint handling, and scroll transitions.
 - `assets/js/`: vendored jQuery and HTML5 UP support plugins.
-- `images/`: site backgrounds and optional full-size/thumbnail gallery assets.
+- `images/`: site backgrounds, as JPEG originals plus responsive WebP variants referenced from `assets/sass/main.scss` via `image-set()`.
 - `0x7CC1E39B.txt`: published PGP public key. Changes must remain synchronized with the PGP fingerprint/key link in `index.html`.
 - `robots.txt`, `sitemap.xml`: public search indexing metadata.
 
@@ -23,7 +23,7 @@ This is a static, single-page personal website for Juan José Amor (DrAmor.NET),
 - Edit `assets/sass/` as the source of truth for style changes, then update `assets/css/main.css` consistently. Do not overwrite compiled CSS and Sass sources with unrelated formatting changes.
 - Preserve relative asset paths and check paths against the Sass and CSS locations:
   - CSS background paths in `assets/sass/main.scss` resolve from `assets/css/main.css`.
-  - Site backgrounds live under `images/intro.jpg`, `images/one.jpg`, and `images/two.jpg`.
+  - Site backgrounds live under `images/intro.jpg`, `images/one.jpg`, and `images/two.jpg`, each with WebP variants (`-768`, `-1024`/`-1280`, full size) that must be regenerated when a background changes.
 - Do not introduce a framework, package manager, or build step unless the task explicitly requires it.
 - Preserve accessibility attributes, semantic section structure, navigation anchors, and descriptive labels in social icons.
 - Keep external links and analytics configuration unchanged unless the task specifically requests an update.
