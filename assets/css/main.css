@@ -604,8 +604,8 @@ body {
   margin-bottom: 0;
 }
 .main.fullscreen {
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - 3em);
+  min-height: calc(100svh - 3em);
 }
 .main.style1 {
   align-items: center;
