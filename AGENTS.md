@@ -6,12 +6,12 @@ This is a static, single-page personal website for Juan José Amor (DrAmor.NET),
 
 ## Key files
 
-- `index.html`: main page structure, metadata, section content, footer links, and Google Analytics setup.
-- `assets/sass/main.scss`: Sass entry point. It imports variables, vendor helpers, base styles, components, layouts, and section-specific backgrounds.
+- `index.html`: main page structure, metadata, section content, and footer links. There is no analytics.
+- `assets/sass/main.scss`: Sass entry point. It configures the breakpoints module and loads base styles, components, and layouts with `@use`, plus the section-specific backgrounds. Partials declare their own `@use` dependencies; helper functions are `palette()`, `duration()`, `font-value()`, `size-value()`, and `misc-value()`.
 - `assets/css/main.css`: compiled CSS loaded by `index.html`.
 - `assets/css/noscript.css`: noscript-specific overrides.
 - `assets/js/main.js`: page initialization, breakpoint handling, and scroll transitions.
-- `assets/js/`: vendored jQuery and HTML5 UP support plugins.
+- `assets/js/`: only `main.js`, vanilla JavaScript with no dependencies.
 - `images/`: site backgrounds, as JPEG originals plus responsive WebP variants referenced from `assets/sass/main.scss` via `image-set()`.
 - `0x7CC1E39B.txt`: published PGP public key. Changes must remain synchronized with the PGP fingerprint/key link in `index.html`.
 - `robots.txt`, `sitemap.xml`: public search indexing metadata.
@@ -19,14 +19,14 @@ This is a static, single-page personal website for Juan José Amor (DrAmor.NET),
 ## Working conventions
 
 - Prefer small, direct edits. Preserve the existing HTML5 UP/Big Picture structure and class names.
-- Keep `index.html` self-contained except for existing local assets and vendored scripts.
+- Keep `index.html` self-contained except for existing local assets and `assets/js/main.js`.
 - Edit `assets/sass/` as the source of truth for style changes, then update `assets/css/main.css` consistently. Do not overwrite compiled CSS and Sass sources with unrelated formatting changes.
 - Preserve relative asset paths and check paths against the Sass and CSS locations:
   - CSS background paths in `assets/sass/main.scss` resolve from `assets/css/main.css`.
   - Site backgrounds live under `images/intro.jpg`, `images/one.jpg`, and `images/two.jpg`, each with WebP variants (`-768`, `-1024`/`-1280`, full size) that must be regenerated when a background changes.
 - Do not introduce a framework, package manager, or build step unless the task explicitly requires it.
 - Preserve accessibility attributes, semantic section structure, navigation anchors, and descriptive labels in social icons.
-- Keep external links and analytics configuration unchanged unless the task specifically requests an update.
+- Keep external links unchanged unless the task specifically requests an update. Do not re-add analytics unless the task specifically requests it.
 - Treat PGP key, license, credits, and attribution text as sensitive content. Verify exact values before modifying them.
 
 ## Local preview
@@ -60,5 +60,5 @@ Before finishing a change:
 ## Change discipline
 
 - Do not commit generated caches or local server files.
-- Keep vendored JavaScript and CSS changes isolated and minimal; avoid reformatting entire third-party files.
+- Keep third-party CSS changes isolated and minimal; avoid reformatting entire third-party files.
 - Preserve the existing template license and attribution comments.

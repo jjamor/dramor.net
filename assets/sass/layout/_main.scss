@@ -1,3 +1,7 @@
+@use 'sass:color';
+@use '../libs/breakpoints' as *;
+@use '../libs/functions' as *;
+
 ///
 /// Big Picture by HTML5 UP
 /// html5up.net | @ajlkn
@@ -7,7 +11,7 @@
 /* Main */
 
 	.main {
-		@include vendor('display', 'flex');
+		display: flex;
 		position: relative;
 		margin: 0;
 		overflow-x: hidden;
@@ -27,8 +31,8 @@
 		}
 
 		&.style1 {
-			@include vendor('align-items', 'center');
-			@include vendor('justify-content', 'center');
+			align-items: center;
+			justify-content: center;
 			text-align: center;
 			padding: 3em 0 3em 0;
 
@@ -38,8 +42,8 @@
 			}
 
 			> .content {
-				@include vendor('transition', 'opacity #{_duration(fade-in)} ease');
-				@include vendor('transform', 'translateZ(0)');
+				transition: opacity #{duration(fade-in)} ease;
+				transform: translateZ(0);
 				opacity: 1.0;
 				margin: 0;
 			}
@@ -50,34 +54,34 @@
 		}
 
 		&.style2 {
-			@include vendor('align-items', 'center');
-			@include vendor('justify-content', 'center');
+			align-items: center;
+			justify-content: center;
 			padding: 3em 0 3em 0;
 			overflow: hidden;
 
 			> .content {
-				@include vendor('transition', 'transform #{_duration(fade-in)} ease');
-				@include vendor('transform', 'translateZ(0)');
+				transition: transform #{duration(fade-in)} ease;
+				transform: translateZ(0);
 				position: relative;
 				width: 35%;
 				margin: 0;
 			}
 
 			&.left {
-				@include vendor('justify-content', 'flex-start');
+				justify-content: flex-start;
 			}
 
 			&.right {
-				@include vendor('justify-content', 'flex-end');
+				justify-content: flex-end;
 			}
 
 			&.inactive {
 				&.left > .content {
-					@include vendor('transform', 'translateX(-100%)');
+					transform: translateX(-100%);
 				}
 
 				&.right > .content {
-					@include vendor('transform', 'translateX(100%)');
+					transform: translateX(100%);
 				}
 			}
 		}
@@ -91,30 +95,30 @@
 			}
 
 			&.primary {
-				background: _palette(bg);
+				background: palette(bg);
 			}
 
 			&.secondary {
-				background: _palette(bg-alt);
+				background: palette(bg-alt);
 			}
 		}
 
 		&.dark {
-			color: _palette(dark, fg);
+			color: palette(dark, fg);
 
 			a {
 				color: inherit;
 			}
 
 			.button.style2 {
-				border-color: _palette(dark, fg);
+				border-color: palette(dark, fg);
 
 				&:hover {
-					background-color: transparentize(_palette(dark, border), 0.875);
+					background-color: color.adjust(palette(dark, border), $alpha: -0.875);
 				}
 
 				&:active {
-					background-color: transparentize(_palette(dark, border), 0.75);
+					background-color: color.adjust(palette(dark, border), $alpha: -0.75);
 				}
 
 				&.down {
@@ -186,7 +190,7 @@
 					width: 100%;
 					max-width: 100%;
 					text-align: center;
-					@include vendor('transform', 'none');
+					transform: none;
 				}
 			}
 

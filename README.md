@@ -7,8 +7,8 @@ The site is based on the **Big Picture** template by [HTML5 UP](https://html5up.
 ## Technology
 
 - HTML
-- SCSS/Sass and compiled CSS
-- JavaScript, jQuery, and jQuery plugins
+- SCSS/Sass modules (`@use`) and compiled CSS
+- Vanilla JavaScript (no jQuery or plugins, no analytics)
 - Static assets: images, favicons, and webfonts
 
 This is a static website. It does not require Node.js, a package manager, or an application server.
@@ -30,7 +30,7 @@ You can stop the server with `Ctrl+C`.
 - `index.html` — page content, metadata, navigation, scripts, and analytics configuration
 - `assets/sass/` — editable Sass sources
 - `assets/css/` — compiled CSS and third-party stylesheets
-- `assets/js/` — page behavior and vendored JavaScript libraries
+- `assets/js/` — page behavior (`main.js`, vanilla JavaScript)
 - `assets/favicons/` — browser and mobile icons
 - `assets/webfonts/` — icon fonts
 - `images/` — section backgrounds (JPEG originals plus responsive WebP variants)
@@ -48,7 +48,7 @@ The page uses section anchors such as `#intro`, `#one`, `#two`, and `#credits`. 
 
 ### Styles
 
-Edit the relevant Sass partial under `assets/sass/` for source-level style changes. `assets/sass/main.scss` is the main entry point and imports the base, component, and layout partials.
+Edit the relevant Sass partial under `assets/sass/` for source-level style changes. `assets/sass/main.scss` is the main entry point; it configures the breakpoints module and loads the base, component, and layout partials with `@use`.
 
 If Sass is changed, compile it so `assets/css/main.css` stays synchronized:
 
@@ -89,5 +89,4 @@ Because the site is hosted through GitHub Pages, changes pushed to the configure
 
 - Original template: [Big Picture](https://html5up.net/big-picture) by HTML5 UP
 - Icons: Font Awesome
-- JavaScript components: jQuery, Scrolly, Scrollex, and Breakpoints
 - Photos and credits: listed in the Credits section of `index.html`

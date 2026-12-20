@@ -1,46 +1,31 @@
-@import 'libs/vars';
-@import 'libs/functions';
-@import 'libs/mixins';
-@import 'libs/vendor';
-@import 'libs/breakpoints';
-
 /*
 	Big Picture by HTML5 UP
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 */
 
-// Breakpoints.
-
-	@include breakpoints((
-		xxlarge: ( 1681px,  1920px ),
-		xlarge:  ( 1281px,  1680px ),
-		large:   ( 1001px,  1280px ),
-		medium:  ( 737px,   1000px ),
-		small:   ( 481px,   736px  ),
-		xsmall:  ( null,    480px  )
-	));
-
-// Base.
-
-	@import 'base/reset';
-	@import 'base/page';
-	@import 'base/typography';
-
-// Component.
-
-	@import 'components/box';
-	@import 'components/button';
-	@import 'components/icon';
-	@import 'components/list';
-	@import 'components/icons';
-	@import 'components/section';
-
-// Layout.
-
-	@import 'layout/header';
-	@import 'layout/main';
-	@import 'layout/footer';
+@use 'libs/breakpoints' as * with (
+	$breakpoints: (
+		xxlarge: (1681px, 1920px),
+		xlarge: (1281px, 1680px),
+		large: (1001px, 1280px),
+		medium: (737px, 1000px),
+		small: (481px, 736px),
+		xsmall: (null, 480px)
+	)
+);
+@use 'base/reset';
+@use 'base/page';
+@use 'base/typography';
+@use 'components/box';
+@use 'components/button';
+@use 'components/icon';
+@use 'components/list';
+@use 'components/icons';
+@use 'components/section';
+@use 'layout/header';
+@use 'layout/main';
+@use 'layout/footer';
 
 /* Section backgrounds */
 
