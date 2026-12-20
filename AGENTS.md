@@ -25,7 +25,7 @@ This is a static, single-page personal website for Juan José Amor (DrAmor.NET),
   - CSS background paths in `assets/sass/main.scss` resolve from `assets/css/main.css`.
   - Site backgrounds live under `images/intro.jpg`, `images/one.jpg`, and `images/two.jpg`, each with WebP variants (`-768`, `-1024`/`-1280`, full size) that must be regenerated when a background changes.
 - Do not introduce a framework, package manager, or build step unless the task explicitly requires it.
-- Preserve accessibility attributes, semantic section structure, navigation anchors, and descriptive labels in social icons.
+- Preserve accessibility attributes, semantic section structure, navigation anchors, the skip link, visible focus styles, and descriptive labels in social icons (visually hidden text next to the inline SVG sprite).
 - Keep external links unchanged unless the task specifically requests an update. Do not re-add analytics unless the task specifically requests it.
 - Treat PGP key, license, credits, and attribution text as sensitive content. Verify exact values before modifying them.
 

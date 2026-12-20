@@ -9,7 +9,7 @@ The site is based on the **Big Picture** template by [HTML5 UP](https://html5up.
 - HTML
 - SCSS/Sass modules (`@use`) and compiled CSS
 - Vanilla JavaScript (no jQuery or plugins, no analytics)
-- Static assets: images, favicons, and webfonts
+- Static assets: images, favicons, and self-hosted webfonts (Source Sans 3)
 
 This is a static website. It does not require Node.js, a package manager, or an application server.
 
@@ -32,7 +32,7 @@ You can stop the server with `Ctrl+C`.
 - `assets/css/` — compiled CSS and third-party stylesheets
 - `assets/js/` — page behavior (`main.js`, vanilla JavaScript)
 - `assets/favicons/` — browser and mobile icons
-- `assets/webfonts/` — icon fonts
+- `assets/webfonts/` — self-hosted Source Sans 3 (latin/latin-ext) and the CC icon font; social icons are an inline SVG sprite in `index.html`
 - `images/` — section backgrounds (JPEG originals plus responsive WebP variants)
 - `0x7CC1E39B.txt` — published PGP public key
 - `robots.txt` — crawler directives
@@ -86,5 +86,6 @@ The repository root can be published on any static web host. No build output dir
 ## Attribution
 
 - Original template: [Big Picture](https://html5up.net/big-picture) by HTML5 UP
-- Icons: Font Awesome
+- Icons: Font Awesome Free brand icons (inline SVG sprite, CC BY 4.0)
+- Font: Source Sans 3 (SIL OFL 1.1), self-hosted
 - Photos and credits: listed in the Credits section of `index.html`

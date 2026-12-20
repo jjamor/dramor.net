@@ -16,7 +16,7 @@
 
 // Font.
 	$font: (
-		family:				('Source Sans Pro', 'sans-serif'),
+		family:				('Source Sans 3', 'Source Sans Pro', sans-serif),
 		weight:				300,
 		weight-bold:		900
 	);
@@ -35,7 +35,7 @@
 			border:			#ffffff
 		),
 		accent1: (
-			bg:				#98c593,
+			bg:				#4a7c59,
 			fg:				#ffffff,
 			fg-bold:		#ffffff,
 			border:			#ffffff
@@ -48,8 +48,8 @@
 		),
 		accent3: (
 			bg:				#39454b,
-			fg:				rgba(185,186,187,0.5),
-			fg-bold:		rgba(185,186,187,1),
-			border:			rgba(185,186,187,0.2)
+			fg:				rgba(185,186,187,0.95),
+			fg-bold:		#ffffff,
+			border:			rgba(185,186,187,0.35)
 		)
 	);
