@@ -8,10 +8,6 @@
 
 /* Basic */
 
-	@-ms-viewport {
-		width: device-width;
-	}
-
 	html {
 		height: 100%;
 	}
@@ -41,58 +37,19 @@
 
 	}
 
-/* Spinner */
+/* Spinner / Loader */
 
 	@keyframes spinner-rotate {
-		0% { transform: scale(1) rotate(0deg); }
-		100% { transform: scale(1) rotate(360deg); }
+		0% { transform: rotate(0deg); }
+		100% { transform: rotate(360deg); }
 	}
 
-/* Loader */
-
-	@keyframes spinner-show {
-		0% { opacity: 0; }
-		100% { opacity: 1; }
-	}
-
-	@keyframes spinner-hide {
-		0% {
-			transform: scale(1) rotate(0deg);
-			color: palette(border);
-			z-index: 100001;
-		}
-
-		99% {
-			transform: scale(0.5) rotate(360deg);
-			color: palette(border);
-			z-index: 100001;
-		}
-
-		100% {
-			transform: scale(0.5) rotate(360deg);
-			color: palette(border);
-			z-index: -1;
-		}
-	}
-
-	@keyframes overlay-hide {
-		0% {
-			opacity: 1;
-			z-index: 100000;
-		}
-
-		15% {
-			opacity: 1;
-			z-index: 100000;
-		}
-
-		99% {
+	// Failsafe: if JavaScript never removes .is-preload, the loader
+	// still fades out instead of blocking the page forever.
+	@keyframes loader-failsafe {
+		to {
 			opacity: 0;
-			z-index: 100000;
-		}
-
-		100% {
-			opacity: 0;
+			visibility: hidden;
 			z-index: -1;
 		}
 	}
@@ -101,33 +58,27 @@
 		text-decoration: none;
 
 		&:before {
-			animation: spinner-show 1.5s 1 0.25s ease forwards, spinner-hide 0.25s ease-in-out forwards !important;
+			animation: spinner-rotate 0.8s linear infinite;
 			transform-origin: 50% 50%;
-			-moz-osx-font-smoothing: grayscale;
-			-webkit-font-smoothing: antialiased;
-			font-family: FontAwesome;
-			font-style: normal;
-			font-weight: normal;
-			text-transform: none !important;
-			color: palette(border);
 			content: '\f1ce';
+			content: '';
 			cursor: default;
 			display: block;
-			font-size: 2em;
+			width: 2em;
 			height: 2em;
-			left: 50%;
-			line-height: 2em;
 			margin: -1em 0 0 -1em;
+			border-radius: 50%;
+			border: 0.25em solid palette(border);
+			border-top-color: palette(fg);
+			left: 50%;
 			opacity: 0;
 			position: fixed;
-			text-align: center;
 			top: 50%;
-			width: 2em;
 			z-index: -1;
 		}
 
 		&:after {
-			animation: overlay-hide 1.5s ease-in forwards !important;
+
 			background: #ffffff;
 			content: '';
 			display: block;
@@ -142,20 +93,15 @@
 
 		&.is-preload {
 			&:before {
-				animation: spinner-show 1.5s 1 0.25s ease forwards, spinner-rotate 0.75s infinite linear !important;
+				opacity: 1;
 				z-index: 100001;
+				animation: spinner-rotate 0.8s linear infinite, loader-failsafe 0.5s ease 3s forwards;
 			}
 
 			&:after {
-				animation: none !important;
 				opacity: 1;
 				z-index: 100000;
+				animation: loader-failsafe 0.5s ease 3s forwards;
 			}
-		}
-	}
-
-	@media (-webkit-min-device-pixel-ratio: 2) {
-		body:before {
-			line-height: 2.025em;
 		}
 	}

@@ -27,7 +27,12 @@
 		}
 
 		&.fullscreen {
-			min-height: 100%;
+			// Viewport units, not %: the <main> wrapper has no fixed
+			// height, so a percentage min-height would collapse.
+			// Minus the fixed header (body padding-top: 3em), as the
+			// old percentage height resolved against the body content box.
+			min-height: calc(100vh - 3em);
+			min-height: calc(100svh - 3em);
 		}
 
 		&.style1 {
@@ -164,6 +169,10 @@
 
 			&.fullscreen {
 				height: auto !important;
+				// The fixed header (and body padding-top) shrink to
+				// 2.5em at this breakpoint, so subtract that instead.
+				min-height: calc(100vh - 2.5em);
+				min-height: calc(100svh - 2.5em);
 			}
 
 			&.style1 {
