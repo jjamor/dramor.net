@@ -1,3 +1,7 @@
+@use 'sass:color';
+@use '../libs/breakpoints' as *;
+@use '../libs/functions' as *;
+
 ///
 /// Big Picture by HTML5 UP
 /// html5up.net | @ajlkn
@@ -7,8 +11,8 @@
 /* Box */
 
 	.box {
-		background: _palette(bg);
-		color: _palette(fg);
+		background: palette(bg);
+		color: palette(fg);
 		padding: 2em;
 
 		> :last-child {
@@ -24,7 +28,7 @@
 
 			&.style2 {
 				padding: 1.5em 1.25em 1.5em 1.25em;
-				background-color: transparentize(_palette(bg), 0.1);
+				background-color: color.adjust(palette(bg), $alpha: -0.1);
 			}
 		}
 	}

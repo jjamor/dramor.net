@@ -1,3 +1,6 @@
+@use '../libs/breakpoints' as *;
+@use '../libs/functions' as *;
+
 ///
 /// Big Picture by HTML5 UP
 /// html5up.net | @ajlkn
@@ -7,11 +10,11 @@
 /* Type */
 
 	body, input, textarea, select {
-		font-family: _font(family);
-		font-weight: _font(weight);
+		font-family: font-value(family);
+		font-weight: font-value(weight);
 		font-size: 18pt;
 		line-height: 1.75em;
-		color: _palette(fg);
+		color: palette(fg);
 		letter-spacing: 0.025em;
 
 		@include breakpoint('<=xxlarge') {
@@ -37,7 +40,7 @@
 	}
 
 	h1, h2, h3, h4, h5, h6 {
-		font-weight: _font(weight-bold);
+		font-weight: font-value(weight-bold);
 		color: inherit;
 		letter-spacing: -0.0325em;
 
@@ -60,7 +63,7 @@
 	}
 
 	strong, b {
-		font-weight: _font(weight-bold);
+		font-weight: font-value(weight-bold);
 		color: inherit;
 	}
 
@@ -69,8 +72,8 @@
 	}
 
 	a {
-		@include vendor('transition', 'color #{_duration(transition)} ease-in-out');
-		color: _palette(accent1, bg);
+		transition: color #{duration(transition)} ease-in-out;
+		color: palette(accent1, bg);
 	}
 
 	sub {
@@ -87,11 +90,11 @@
 
 	hr {
 		border: 0;
-		border-top: solid 1px _palette(border);
+		border-top: solid 1px palette(border);
 	}
 
 	blockquote {
-		border-left: solid 0.5em _palette(border);
+		border-left: solid 0.5em palette(border);
 		padding: 1em 0 1em 2em;
 		font-style: italic;
 	}

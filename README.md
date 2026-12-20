@@ -7,8 +7,8 @@ The site is based on the **Big Picture** template by [HTML5 UP](https://html5up.
 ## Technology
 
 - HTML
-- SCSS/Sass and compiled CSS
-- JavaScript, jQuery, and jQuery plugins
+- SCSS/Sass modules (`@use`) and compiled CSS
+- Vanilla JavaScript (no jQuery or plugins, no analytics)
 - Static assets: images, favicons, and webfonts
 
 This is a static website. It does not require Node.js, a package manager, or an application server.
@@ -27,13 +27,13 @@ You can stop the server with `Ctrl+C`.
 
 ## Project structure
 
-- `index.html` — page content, metadata, navigation, scripts, and analytics configuration
+- `index.html` — page content, metadata, navigation, and scripts
 - `assets/sass/` — editable Sass sources
 - `assets/css/` — compiled CSS and third-party stylesheets
-- `assets/js/` — page behavior and vendored JavaScript libraries
+- `assets/js/` — page behavior (`main.js`, vanilla JavaScript)
 - `assets/favicons/` — browser and mobile icons
 - `assets/webfonts/` — icon fonts
-- `images/` — section backgrounds and gallery images
+- `images/` — section backgrounds (JPEG originals plus responsive WebP variants)
 - `0x7CC1E39B.txt` — published PGP public key
 - `robots.txt` — crawler directives
 - `sitemap.xml` — search engine sitemap
@@ -48,7 +48,7 @@ The page uses section anchors such as `#intro`, `#one`, `#two`, and `#credits`. 
 
 ### Styles
 
-Edit the relevant Sass partial under `assets/sass/` for source-level style changes. `assets/sass/main.scss` is the main entry point and imports the base, component, and layout partials.
+Edit the relevant Sass partial under `assets/sass/` for source-level style changes. `assets/sass/main.scss` is the main entry point; it configures the breakpoints module and loads the base, component, and layout partials with `@use`.
 
 If Sass is changed, compile it so `assets/css/main.css` stays synchronized:
 
@@ -60,7 +60,7 @@ If a Sass compiler is unavailable, changes to `assets/css/main.css` can be made 
 
 ### Images
 
-Update section backgrounds by replacing `images/intro.jpg`, `images/one.jpg`, or `images/two.jpg`, or change the matching URL in `assets/sass/main.scss`.
+Update section backgrounds by replacing `images/intro.jpg`, `images/one.jpg`, or `images/two.jpg`, regenerating the matching `.webp` variants (`-768`, `-1024`/`-1280`, and full size), or change the matching URLs in `assets/sass/main.scss`. Browsers without WebP support fall back to the JPEGs via `image-set()`.
 
 Use optimized images and retain meaningful filenames. Preserve image licenses and attribution information.
 
@@ -81,13 +81,10 @@ Before publishing a change:
 
 ## Deployment
 
-The repository can be deployed by publishing the repository root on any static web host. No build output directory or server-side runtime is required.
-
-Because the site is hosted through GitHub Pages, changes pushed to the configured deployment branch should become available according to the repository's Pages settings.
+The repository root can be published on any static web host. No build output directory or server-side runtime is required. Repository-only files (`.git/`, `README.md`, `AGENTS.md`, and `assets/sass/`) do not need to be published. The choice of hosting provider is the site owner's and is intentionally not encoded in this repository.
 
 ## Attribution
 
 - Original template: [Big Picture](https://html5up.net/big-picture) by HTML5 UP
 - Icons: Font Awesome
-- JavaScript components: jQuery, Poptrox, Scrollex, Breakpoints, and HTML5 UP utilities
 - Photos and credits: listed in the Credits section of `index.html`

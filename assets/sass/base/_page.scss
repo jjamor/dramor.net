@@ -1,3 +1,5 @@
+@use '../libs/functions' as *;
+
 ///
 /// Big Picture by HTML5 UP
 /// html5up.net | @ajlkn
@@ -25,15 +27,15 @@
 		}
 
 	body {
-		background: _palette(bg);
+		background: palette(bg);
 		height: 100%;
 		min-width: 320px;
 
 		// Stops initial animations until page loads.
 			&.is-preload {
 				*, *:before, *:after {
-					@include vendor('animation', 'none !important');
-					@include vendor('transition', 'none !important');
+					animation: none !important;
+					transition: none !important;
 				}
 			}
 
@@ -41,39 +43,39 @@
 
 /* Spinner */
 
-	@include keyframes('spinner-rotate') {
-		0% { @include vendor('transform', 'scale(1) rotate(0deg)'); }
-		100% { @include vendor('transform', 'scale(1) rotate(360deg)'); }
+	@keyframes spinner-rotate {
+		0% { transform: scale(1) rotate(0deg); }
+		100% { transform: scale(1) rotate(360deg); }
 	}
 
 /* Loader */
 
-	@include keyframes('spinner-show') {
+	@keyframes spinner-show {
 		0% { opacity: 0; }
 		100% { opacity: 1; }
 	}
 
-	@include keyframes('spinner-hide') {
+	@keyframes spinner-hide {
 		0% {
-			@include vendor('transform', 'scale(1) rotate(0deg)');
-			color: _palette(border);
+			transform: scale(1) rotate(0deg);
+			color: palette(border);
 			z-index: 100001;
 		}
 
 		99% {
-			@include vendor('transform', 'scale(0.5) rotate(360deg)');
-			color: _palette(border);
+			transform: scale(0.5) rotate(360deg);
+			color: palette(border);
 			z-index: 100001;
 		}
 
 		100% {
-			@include vendor('transform', 'scale(0.5) rotate(360deg)');
-			color: _palette(border);
+			transform: scale(0.5) rotate(360deg);
+			color: palette(border);
 			z-index: -1;
 		}
 	}
 
-	@include keyframes('overlay-hide') {
+	@keyframes overlay-hide {
 		0% {
 			opacity: 1;
 			z-index: 100000;
@@ -99,15 +101,15 @@
 		text-decoration: none;
 
 		&:before {
-			@include vendor('animation', ('spinner-show 1.5s 1 0.25s ease forwards', 'spinner-hide 0.25s ease-in-out forwards !important'));
-			@include vendor('transform-origin', '50% 50%');
+			animation: spinner-show 1.5s 1 0.25s ease forwards, spinner-hide 0.25s ease-in-out forwards !important;
+			transform-origin: 50% 50%;
 			-moz-osx-font-smoothing: grayscale;
 			-webkit-font-smoothing: antialiased;
 			font-family: FontAwesome;
 			font-style: normal;
 			font-weight: normal;
 			text-transform: none !important;
-			color: _palette(border);
+			color: palette(border);
 			content: '\f1ce';
 			cursor: default;
 			display: block;
@@ -125,7 +127,7 @@
 		}
 
 		&:after {
-			@include vendor('animation', 'overlay-hide 1.5s ease-in forwards !important');
+			animation: overlay-hide 1.5s ease-in forwards !important;
 			background: #ffffff;
 			content: '';
 			display: block;
@@ -140,12 +142,12 @@
 
 		&.is-preload {
 			&:before {
-				@include vendor('animation', ('spinner-show 1.5s 1 0.25s ease forwards', 'spinner-rotate 0.75s infinite linear !important'));
+				animation: spinner-show 1.5s 1 0.25s ease forwards, spinner-rotate 0.75s infinite linear !important;
 				z-index: 100001;
 			}
 
 			&:after {
-				@include vendor('animation', 'none !important');
+				animation: none !important;
 				opacity: 1;
 				z-index: 100000;
 			}

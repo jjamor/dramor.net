@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use '../libs/functions' as *;
+
 ///
 /// Big Picture by HTML5 UP
 /// html5up.net | @ajlkn
@@ -11,12 +14,12 @@
 	input[type="reset"],
 	.button,
 	button {
-		@include vendor('appearance', 'none');
-		@include vendor('transition', 'background-color #{_duration(transition)} ease-in-out');
-		background-color: _palette(accent1, bg);
+		appearance: none;
+		transition: background-color #{duration(transition)} ease-in-out;
+		background-color: palette(accent1, bg);
 		border: 0;
 		border-radius: 3.5em;
-		color: _palette(accent1, fg);
+		color: palette(accent1, fg);
 		cursor: pointer;
 		display: inline-block;
 		height: 3.5em;
@@ -53,24 +56,24 @@
 		}
 
 		&:hover {
-			background-color: lighten(_palette(accent1, bg), 5);
+			background-color: color.adjust(palette(accent1, bg), $lightness: 5%);
 		}
 
 		&:active {
-			background-color: darken(_palette(accent1, bg), 5);
+			background-color: color.adjust(palette(accent1, bg), $lightness: -5%);
 		}
 
 		&.style2 {
 			background-color: transparent;
-			border: solid 2px _palette(border);
+			border: solid 2px palette(border);
 			color: inherit;
 
 			&:hover {
-				background-color: transparentize(_palette(border), 0.75);
+				background-color: color.adjust(palette(border), $alpha: -0.75);
 			}
 
 			&:active {
-				background-color: transparentize(_palette(border), 0.625);
+				background-color: color.adjust(palette(border), $alpha: -0.625);
 			}
 
 			&.down {

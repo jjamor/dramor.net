@@ -1,3 +1,6 @@
+@use '../libs/breakpoints' as *;
+@use '../libs/functions' as *;
+
 ///
 /// Big Picture by HTML5 UP
 /// html5up.net | @ajlkn
@@ -7,15 +10,15 @@
 /* Footer */
 
 	#footer {
-		@include vendor('display', 'flex');
-		@include vendor('align-items', 'center');
-		@include vendor('justify-content', 'space-between');
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
 		position: relative;
 		margin: 0;
 		line-height: 1em;
 		padding: 1.5em;
-		background: _palette(accent3, bg);
-		color: _palette(accent3, fg);
+		background: palette(accent3, bg);
+		color: palette(accent3, fg);
 		overflow: hidden;
 
 		> * {
@@ -26,7 +29,7 @@
 			color: inherit;
 
 			&:hover {
-				color: _palette(accent3, fg-bold);
+				color: palette(accent3, fg-bold);
 			}
 		}
 
@@ -35,15 +38,15 @@
 				margin: 0;
 
 				li {
-					border-left-color: _palette(accent3, border);
+					border-left-color: palette(accent3, border);
 					font-size: 0.9em;
 				}
 			}
 		}
 
 		@include breakpoint('<=medium') {
-			@include vendor('flex-direction', 'column');
-			@include vendor('justify-content', 'center');
+			flex-direction: column;
+			justify-content: center;
 			line-height: 1.5em;
 			text-align: center;
 			padding: 2em 1em 2em 1em;
