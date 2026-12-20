@@ -88,4 +88,5 @@ The repository root can be published on any static web host. No build output dir
 - Original template: [Big Picture](https://html5up.net/big-picture) by HTML5 UP
 - Icons: Font Awesome Free brand icons (inline SVG sprite, CC BY 4.0)
 - Font: Source Sans 3 (SIL OFL 1.1), self-hosted
+- Theme: automatic light/dark via `prefers-color-scheme`; tokens in `assets/sass/base/_theme.scss`
 - Photos and credits: listed in the Credits section of `index.html`

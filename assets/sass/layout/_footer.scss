@@ -17,8 +17,8 @@
 		margin: 0;
 		line-height: 1em;
 		padding: 1.5em;
-		background: palette(accent3, bg);
-		color: palette(accent3, fg);
+		background: var(--footer-bg);
+		color: var(--footer-fg);
 		overflow: hidden;
 
 		> * {
