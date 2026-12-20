@@ -27,7 +27,10 @@
 		}
 
 		&.fullscreen {
-			min-height: 100%;
+			// Viewport units, not %: the <main> wrapper has no fixed
+			// height, so a percentage min-height would collapse.
+			min-height: 100vh;
+			min-height: 100svh;
 		}
 
 		&.style1 {
