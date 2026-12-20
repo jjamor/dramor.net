@@ -27,7 +27,7 @@ You can stop the server with `Ctrl+C`.
 
 ## Project structure
 
-- `index.html` — page content, metadata, navigation, scripts, and analytics configuration
+- `index.html` — page content, metadata, navigation, and scripts
 - `assets/sass/` — editable Sass sources
 - `assets/css/` — compiled CSS and third-party stylesheets
 - `assets/js/` — page behavior (`main.js`, vanilla JavaScript)
@@ -81,9 +81,7 @@ Before publishing a change:
 
 ## Deployment
 
-The repository can be deployed by publishing the repository root on any static web host. No build output directory or server-side runtime is required.
-
-Because the site is hosted through GitHub Pages, changes pushed to the configured deployment branch should become available according to the repository's Pages settings.
+The repository root can be published on any static web host. No build output directory or server-side runtime is required. Repository-only files (`.git/`, `README.md`, `AGENTS.md`, and `assets/sass/`) do not need to be published. The choice of hosting provider is the site owner's and is intentionally not encoded in this repository.
 
 ## Attribution
 
